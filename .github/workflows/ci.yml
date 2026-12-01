@@ -27,7 +27,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Install the rbq CLI (interop tests)
-        run: cargo install --locked --git https://github.com/tabenius/rebsync --rev d07b5073837ce8b60620b99d02d93b84fd90f3bb rebsync-cli --bin rbq --root "$HOME/.rbq"
+        run: cargo install --locked --git https://github.com/tabenius/rebsync --rev ba28776a5ee6ed92c8f4e097a846a1d74e2676cc rebsync-cli --bin rbq --root "$HOME/.rbq"
       - name: Start an S3-compatible test server (moto)
         run: |
           pip install "moto[server]==5.*"

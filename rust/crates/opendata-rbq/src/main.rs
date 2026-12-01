@@ -10,7 +10,7 @@
 //! same layout `@opendata/adapters-object/fs` writes.
 use anyhow::{Context, Result, bail};
 use opendata_rbq::{DEFAULT_CHUNK_BYTES, assemble, list, load, publish_dir, verify};
-use rebsync_core::storage::FsObjectStorage;
+use rbq_native::storage::FsObjectStorage;
 use serde_json::json;
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -78,7 +78,7 @@ fn run() -> Result<()> {
             println!("{}", json!({ "ok": true, "id": id, "out": out }));
         }
         "fsck" => {
-            let report = rebsync_core::layer::fsck(&storage, &[layer])?;
+            let report = rbq_native::layer::fsck(&storage, &[layer])?;
             println!("{}", serde_json::to_string_pretty(&report)?);
             if !report.failures.is_empty() {
                 std::process::exit(2);

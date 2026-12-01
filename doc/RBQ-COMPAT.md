@@ -1,8 +1,10 @@
 # rbq compatibility
 
 How opendata's storage layers stay compatible with rbq (Rebeqah),
-`tabenius/rebsync` at commit `d07b5073837ce8b60620b99d02d93b84fd90f3bb`
-(tabenius/rebsync#35, which registers `opendata` as an external layer).
+`tabenius/rebsync` at commit `ba28776a5ee6ed92c8f4e097a846a1d74e2676cc` (main)
+(which includes tabenius/rebsync#35, registering `opendata` as an external layer).
+Since that commit the native layer code lives in `rbq-native`, which
+re-exports `rebsync-core`; `opendata-rbq` depends on `rbq-native` alone.
 
 rbq gives us three reusable things. It has **no** KV, SQL or mail
 abstraction, so those are defined here *in terms of* the three:
@@ -10,7 +12,7 @@ abstraction, so those are defined here *in terms of* the three:
 | rbq piece | Source | What we reuse |
 |---|---|---|
 | Object storage contract | `crates/rebsync-core/src/storage.rs` | key grammar, operations, capabilities, error taxonomy |
-| Layer snapshots | `crates/rebsync-core/src/layer.rs` | chunked, content-addressed, manifest-last publication |
+| Layer snapshots | `crates/rbq-native/src/layer.rs` | chunked, content-addressed, manifest-last publication |
 | Wire contract `ragbaz.rbq-repository.v1` | `contracts/rbq-repository.v1.json`, `wire.rs`, `repository.rs`, `transport.rs` | HTTP routes, digests, headers, limits, token/endpoint formats, conformance vectors |
 
 ## 1. Shared primitives (`packages/rbq`)
@@ -77,7 +79,7 @@ validates, then rbq publishes. opendata is the owner of its database, so:
 4. Reader (TS, used by the Worker importer) re-validates every key, path, size,
    chunk digest and whole-file digest. Manifests are untrusted input.
 
-Linux uses `rebsync-core::layer` (`put_chunk`, `chunk_file`,
+Linux uses `rbq_native::layer` (`put_chunk`, `chunk_file`,
 `SnapshotManifest`, `check_manifest`, `assemble`) via `rust/opendata-rbq`;
 only the layer allow-list and manifest key are computed locally.
 
@@ -152,7 +154,7 @@ contract's `vectors` block, as Dash's server does.
 repository sync and `validate_layer` refused everything else, so opendata
 snapshots could not be exchanged with rbq.
 
-tabenius/rebsync#35 adds `layer::EXTERNAL_LAYERS = ["opendata"]` and
+tabenius/rebsync#35 (merged) adds `layer::EXTERNAL_LAYERS = ["opendata"]` and
 `layer::is_known()`:
 
 - rbq validates, loads, assembles, prunes and fscks `opendata` snapshots,
@@ -163,7 +165,7 @@ tabenius/rebsync#35 adds `layer::EXTERNAL_LAYERS = ["opendata"]` and
   `rbq repository push --layer opendata`;
 - `messages/` is not registered, so the outbox never leaves via sync.
 
-`rust/opendata-rbq` is now a thin wrapper over rebsync-core's own
+`rust/opendata-rbq` is now a thin wrapper over rbq-native's own
 `publish_files`, `load`, `list`, `assemble` and `fsck`. The real rbq CLI test
 (`scripts/test/rbq-cli.test.ts`) publishes the fixture dataset, pushes it
 with `--layer opendata` to `/api/rbq/{id}`, pulls it into another store and

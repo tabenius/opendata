@@ -99,7 +99,7 @@ opendata/
 └─ rust/
    ├─ Cargo.toml                workspace
    ├─ opendata-ingest/          bulk parse, normalise, geocode, build SQLite
-   ├─ opendata-rbq/             publish/pull snapshots via rebsync-core
+   ├─ opendata-rbq/             publish/pull snapshots via rbq-native (rebsync)
    └─ opendata-geo/             SWEREF99 TM ↔ WGS84, cell index (also → wasm)
 ```
 
@@ -361,7 +361,7 @@ Served from Workers static assets on Cloudflare, or from the Linux Hono server.
 | Crate | Why Rust | Targets |
 |---|---|---|
 | `opendata-ingest` | Multi-GB CSV/zip parse, address matching, deterministic SQLite build | Linux binary |
-| `opendata-rbq` | Reuse `rebsync-core` (`layer`, `storage`, `repository`) instead of re-porting chunk/manifest/verify logic | Linux binary; git dependency pinned to a rebsync commit |
+| `opendata-rbq` | Reuse rebsync's `rbq-native` (`layer`, `storage`, `repository`; re-exports `rebsync-core`) instead of re-porting chunk/manifest/verify logic | Linux binary; git dependency pinned to a rebsync commit |
 | `opendata-geo` | Projection + cell index; one implementation for ingest (native) and PWA/Worker (wasm) | native + `wasm32-unknown-unknown` |
 
 The TS `packages/rbq` still implements the **read/verify** side (manifest

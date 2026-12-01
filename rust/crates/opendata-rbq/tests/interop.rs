@@ -1,7 +1,7 @@
 //! opendata snapshots go through rebsync-core's own publisher and readers.
 use opendata_rbq::{list, load, publish_dir, verify};
-use rebsync_core::layer;
-use rebsync_core::storage::FsObjectStorage;
+use rbq_native::layer;
+use rbq_native::storage::FsObjectStorage;
 use serde_json::json;
 
 fn sample(dir: &std::path::Path) {

@@ -4,8 +4,8 @@
 //! rebsync's own publisher, loader, lister, reassembler and fsck.
 #![forbid(unsafe_code)]
 use anyhow::{Result, ensure};
-use rebsync_core::layer::{self, PublishOutcome, SnapshotManifest, validate_relative_path};
-use rebsync_core::storage::ObjectStorage;
+use rbq_native::layer::{self, PublishOutcome, SnapshotManifest, validate_relative_path};
+use rbq_native::storage::ObjectStorage;
 use serde_json::Value;
 use std::path::Path;
 
