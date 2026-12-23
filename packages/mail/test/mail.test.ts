@@ -81,7 +81,10 @@ describe("message log and outbox", () => {
     expect(await deliverOutbox(log, mailer, new MemoryKvStore())).toMatchObject({ delivered: 1 });
     expect(await deliverOutbox(log, mailer, new MemoryKvStore())).toMatchObject({ delivered: 0 });
     expect(mailer.sent).toHaveLength(1);
-    expect(await log.pruneDelivered(OUTBOX, 30, new Date("2027-01-01"))).toBe(1);
+    // Receipts carry the real delivery time, so count the retention days from now, not from a fixed date.
+    const daysFromNow = (days: number) => new Date(Date.now() + days * 86400_000);
+    expect(await log.pruneDelivered(OUTBOX, 30, daysFromNow(29))).toBe(0);
+    expect(await log.pruneDelivered(OUTBOX, 30, daysFromNow(31))).toBe(1);
   });
 
   it("retries failed deliveries with a cap", async () => {
