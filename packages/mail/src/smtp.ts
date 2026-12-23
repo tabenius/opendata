@@ -1,5 +1,5 @@
 /** SMTP via nodemailer. Linux only (Workers block outbound port 25). */
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter } from "nodemailer";
 import { validateMessage, type MailCapabilities, type Mailer, type OutboundMessage, type SendReceipt } from "@opendata/ports";
 
 export interface SmtpConfig {
@@ -15,7 +15,7 @@ export interface SmtpConfig {
 
 export class SmtpMailer implements Mailer {
   readonly name = "smtp";
-  private readonly transport: nodemailer.Transporter;
+  private readonly transport: Transporter;
   constructor(config: SmtpConfig) {
     this.transport = nodemailer.createTransport({
       host: config.host,
