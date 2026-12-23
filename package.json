@@ -19,7 +19,7 @@
     "tsx": "^4.23.15",
     "turbo": "^2.11.13",
     "typescript": "^5.9.3",
-    "vitest": "^3.2.7",
+    "vitest": "^4.1.11",
     "wrangler": "^4.166.0",
     "@opendata/adapters-object": "workspace:*",
     "@opendata/adapters-sql": "workspace:*",
@@ -28,7 +28,7 @@
     "@opendata/schema": "workspace:*",
     "@opendata/api": "workspace:*",
     "@opendata/adapters-kv": "workspace:*",
-    "@hono/node-server": "^1.13.0",
+    "@hono/node-server": "^2.1.6",
     "@opendata/rbq": "workspace:*"
   }
 }
