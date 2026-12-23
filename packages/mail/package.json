@@ -11,7 +11,7 @@
     "@opendata/core": "workspace:*",
     "@opendata/ports": "workspace:*",
     "@opendata/rbq": "workspace:*",
-    "nodemailer": "^6.9.16"
+    "nodemailer": "^10.1.4"
   },
   "devDependencies": {
     "@opendata/adapters-object": "workspace:*",

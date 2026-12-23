@@ -16,7 +16,7 @@
     "@opendata/core": "workspace:*",
     "@opendata/ports": "workspace:*",
     "@opendata/rbq": "workspace:*",
-    "hono": "^4.6.0",
+    "hono": "^4.13.26",
     "@opendata/datasets": "workspace:*",
     "@opendata/mcp": "workspace:*",
     "@opendata/mail": "workspace:*"
