@@ -1,0 +1,18 @@
+[package]
+name = "opendata-rbq"
+description = "Publish and verify opendata snapshots as rbq layers using rebsync's rbq-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "opendata-rbq"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile = "3"
+rbq-native = { git = "https://github.com/tabenius/rebsync", rev = "ba28776a5ee6ed92c8f4e097a846a1d74e2676cc", default-features = false, features = ["storage-object-store"] }
+
